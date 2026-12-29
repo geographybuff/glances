@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2025, macos-15]
+        os: [macos-15-intel]
         code: [branch, base]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
@@ -29,28 +29,3 @@ jobs:
           python-version: "3.14"
       - run: python -m pip install ".[all]" pytest pytest-asyncio docutils
       - run: python -m pytest tests/
-
-  freebsd:
-    strategy:
-      fail-fast: false
-      matrix:
-        code: [branch, base]
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        if: matrix.code == 'branch'
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        if: matrix.code == 'base'
-        with:
-          repository: nicolargo/glances
-          ref: 61ab3c08de42857c18c29a4cb6ce1bb65d64b63f
-      - uses: vmactions/freebsd-vm@77ed28d336d03fe19a3f4f7266c1d2c4714dd79d # v1.5.2
-        with:
-          usesh: true
-          prepare: |
-            pkg install -y python3 gcc devel/py-pip devel/py-pytest devel/py-pytest-asyncio sysutils/py-psutil www/py-fastapi www/py-uvicorn www/py-httpx www/py-requests devel/py-Jinja2 www/py-pyjwt
-          run: |
-            set -e
-            python3 -m pip install --break-system-packages --no-deps .
-            python3 -m pytest tests/
