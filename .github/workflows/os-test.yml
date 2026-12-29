@@ -13,8 +13,8 @@ jobs:
   test-macos:
 
     # https://github.com/actions/runner-images?tab=readme-ov-file#available-images
-    runs-on: macos-15
-    timeout-minutes: 15
+    runs-on: macos-15-intel
+    timeout-minutes: 30
     strategy:
       matrix:
         # Only test the latest stable version
