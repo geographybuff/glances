@@ -1,0 +1,12 @@
+name: os-test
+
+on:
+  push:
+    branches: [ os-test/api-names-not-utf8-a5 ]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
